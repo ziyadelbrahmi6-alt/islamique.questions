@@ -1,0 +1,106 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1f2833, #0c0e11);
+    color: #c5c6c7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    background-color: #2c3440;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 350px;
+}
+
+h1 {
+    color: #66fcf1;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.message {
+    font-style: italic;
+    color: #a3b1c2;
+    margin-bottom: 25px;
+}
+
+#question {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+#guessInput {
+    width: 80%;
+    padding: 12px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a1e24;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    transition: box-shadow 0.3s;
+}
+
+#guessInput:focus {
+    box-shadow: 0 0 0 3px #66fcf1;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#checkButton {
+    background-color: #45a29e;
+    color: #fff;
+}
+
+#checkButton:hover {
+    background-color: #388a87;
+    transform: translateY(-2px);
+}
+
+#newQuestionButton {
+    background-color: #333;
+    color: #777;
+}
+
+#newQuestionButton:hover:enabled {
+    background-color: #454545;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.result.correct {
+    color: #28a745;
+}
+
+.result.incorrect {
+    color: #dc3545;
+}

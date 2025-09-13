@@ -1,0 +1,80 @@
+const questionEl = document.getElementById('question');
+const guessInput = document.getElementById('guessInput');
+const checkButton = document.getElementById('checkButton');
+const newQuestionButton = document.getElementById('newQuestionButton');
+const resultEl = document.getElementById('result');
+
+const questions = [
+    {
+        question: "Quel est le premier pilier de l'Islam ?",
+        answer: "la chahada"
+    },
+    {
+        question: "Combien de prières obligatoires (salat) y a-t-il par jour ?",
+        answer: "cinq"
+    },
+    {
+        question: "Quel est le nom du prophète de l'Islam ?",
+        answer: "muhammad"
+    },
+    {
+        question: "Quel est le nom du livre sacré de l'Islam ?",
+        answer: "le coran"
+    },
+    {
+        question: "Quel mois du calendrier islamique est le mois du jeûne (Ramadan) ?",
+        answer: "ramadan"
+    }
+];
+
+let currentQuestionIndex = -1;
+let correctAnswer;
+
+function generateQuestion() {
+    currentQuestionIndex = Math.floor(Math.random() * questions.length);
+    const questionData = questions[currentQuestionIndex];
+
+    questionEl.textContent = questionData.question;
+    correctAnswer = questionData.answer.toLowerCase().trim();
+
+    guessInput.value = '';
+    resultEl.textContent = '';
+    checkButton.disabled = false;
+    newQuestionButton.disabled = true;
+    guessInput.disabled = false;
+    guessInput.focus();
+}
+
+function checkGuess() {
+    const userGuess = guessInput.value.toLowerCase().trim();
+
+    if (userGuess === '') {
+        resultEl.textContent = "Veuillez entrer une réponse.";
+        resultEl.classList.remove('correct', 'incorrect');
+        return;
+    }
+
+    if (userGuess === correctAnswer) {
+        resultEl.textContent = 'Correct ! Bravo !';
+        resultEl.classList.add('correct');
+        resultEl.classList.remove('incorrect');
+    } else {
+        resultEl.textContent = 'Incorrect. La bonne réponse était ' + correctAnswer + '.';
+        resultEl.classList.add('incorrect');
+        resultEl.classList.remove('correct');
+    }
+
+    endGame();
+}
+
+function endGame() {
+    guessInput.disabled = true;
+    checkButton.disabled = true;
+    newQuestionButton.disabled = false;
+}
+
+checkButton.addEventListener('click', checkGuess);
+newQuestionButton.addEventListener('click', generateQuestion);
+
+// Lancer la première question au chargement
+generateQuestion();
